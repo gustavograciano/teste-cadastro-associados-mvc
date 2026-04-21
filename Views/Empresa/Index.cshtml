@@ -1,0 +1,34 @@
+﻿@model List<Teste_Cadastro_Associados_MVC.Models.Empresa>
+
+<h2>Lista de Empresas</h2>
+<p>
+    @Html.ActionLink("Adicionar Nova Empresa", "AdicionarEmpresa")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model[0].Nome)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model[0].Cnpj)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cnpj)
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "EditarEmpresa", new { id = item.Id }) |
+                @Html.ActionLink("Detalhes", "DetalhesEmpresa", new { id = item.Id }) |
+                @Html.ActionLink("Excluir", "ExcluirEmpresa", new { id = item.Id })
+            </td>
+        </tr>
+    }
+</table>
